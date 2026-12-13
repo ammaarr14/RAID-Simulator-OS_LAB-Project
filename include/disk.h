@@ -16,5 +16,5 @@ int  disk_write(Disk *d, int block_no, const void *buf);
 void disk_fail(Disk *d);
 int  disk_is_failed(const Disk *d);
 void disk_close(Disk *d);
-
+int  disk_replace(Disk *d);   
 #endif

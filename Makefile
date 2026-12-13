@@ -2,7 +2,7 @@ CC      = gcc
 CFLAGS  = -Wall -Wextra -g -Iinclude
 SRCS    = $(filter-out src/main.c, $(wildcard src/*.c))
 OBJS    = $(SRCS:src/%.c=build/%.o)
-TESTS   = disk_test raid0_test
+TESTS   = disk_test raid0_test raid1_test
 
 all: $(TESTS)
 

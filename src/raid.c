@@ -50,6 +50,7 @@ int raid_read(RaidArray *r, int lblock, void *buf)
         return -1;
     switch (r->level) {
     case RAID_0: return raid0_read(r, lblock, buf);
+    case RAID_1: return raid1_read(r, lblock, buf);
     default:     return -1;   
     }
 }
@@ -60,6 +61,7 @@ int raid_write(RaidArray *r, int lblock, const void *buf)
         return -1;
     switch (r->level) {
     case RAID_0: return raid0_write(r, lblock, buf);
+    case RAID_1: return raid1_write(r, lblock, buf);
     default:     return -1;   
     }
 }
@@ -74,8 +76,12 @@ int raid_fail_disk(RaidArray *r, int idx)
 
 int raid_rebuild(RaidArray *r, int idx)
 {
-    (void)r; (void)idx;
-    return -1;   
+    if (idx < 0 || idx >= r->num_disks)
+        return -1;
+    switch (r->level) {
+    case RAID_1: return raid1_rebuild(r, idx);
+    default:     return -1;   
+    }
 }
 
 void raid_close(RaidArray *r)

@@ -68,3 +68,14 @@ void disk_close(Disk *d)
 {
     close(d->fd);
 }
+
+int disk_replace(Disk *d)
+{
+    off_t size = (off_t)d->num_blocks * BLOCK_SIZE;
+    if (ftruncate(d->fd, 0) < 0)
+        return -1;
+    if (ftruncate(d->fd, size) < 0)
+        return -1;
+    d->failed = 0;
+    return 0;
+}

@@ -1,0 +1,6 @@
+build/
+*.img
+disk_test
+raid0_test
+raid1_test
+raid5_test

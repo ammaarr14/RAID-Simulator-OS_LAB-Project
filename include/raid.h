@@ -31,4 +31,8 @@ int raid0_write(RaidArray *r, int lblock, const void *buf);
 int raid1_read(RaidArray *r, int lblock, void *buf);
 int raid1_write(RaidArray *r, int lblock, const void *buf);
 int raid1_rebuild(RaidArray *r, int idx);
+
+int raid5_read(RaidArray *r, int lblock, void *buf);
+int raid5_write(RaidArray *r, int lblock, const void *buf);
+int raid5_rebuild(RaidArray *r, int idx);
 #endif

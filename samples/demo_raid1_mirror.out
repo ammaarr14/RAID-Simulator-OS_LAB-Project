@@ -1,0 +1,45 @@
+raid> create 1 2 4
+Created RAID 1: 2 disks x 4 blocks, 4 usable blocks
+raid> status
+RAID 1 | 2 disks | 4 usable blocks
+  disk 0: OK
+  disk 1: OK
+raid> write 0 first
+Wrote 5 bytes to block 0
+raid> write 1 second
+Wrote 6 bytes to block 1
+raid> write 3 last
+Wrote 4 bytes to block 3
+raid> read 0
+Block 0: "first"
+raid> read 1
+Block 1: "second"
+raid> read 3
+Block 3: "last"
+raid> fail 0
+Disk 0 failed
+raid> status
+RAID 1 | 2 disks | 4 usable blocks
+  disk 0: FAILED
+  disk 1: OK
+raid> read 0
+Block 0: "first"
+raid> read 3
+Block 3: "last"
+raid> write 1 changed
+Wrote 7 bytes to block 1
+raid> read 1
+Block 1: "changed"
+raid> rebuild 0
+Disk 0 rebuilt and back online
+raid> status
+RAID 1 | 2 disks | 4 usable blocks
+  disk 0: OK
+  disk 1: OK
+raid> read 0
+Block 0: "first"
+raid> read 1
+Block 1: "changed"
+raid> read 3
+Block 3: "last"
+raid> quit

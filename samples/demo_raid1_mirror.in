@@ -1,0 +1,20 @@
+create 1 2 4
+status
+write 0 first
+write 1 second
+write 3 last
+read 0
+read 1
+read 3
+fail 0
+status
+read 0
+read 3
+write 1 changed
+read 1
+rebuild 0
+status
+read 0
+read 1
+read 3
+quit

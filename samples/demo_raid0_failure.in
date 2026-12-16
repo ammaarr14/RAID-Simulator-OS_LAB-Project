@@ -1,0 +1,9 @@
+create 0 3 6
+write 0 alpha
+write 1 bravo
+fail 1
+read 0
+read 1
+rebuild 1
+status
+quit

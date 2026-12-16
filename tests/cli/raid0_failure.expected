@@ -1,0 +1,21 @@
+raid> create 0 3 6
+Created RAID 0: 3 disks x 6 blocks, 18 usable blocks
+raid> write 0 alpha
+Wrote 5 bytes to block 0
+raid> write 1 bravo
+Wrote 5 bytes to block 1
+raid> fail 1
+Disk 1 failed
+WARNING: RAID 0 has no redundancy, data on this disk is lost
+raid> read 0
+Block 0: "alpha"
+raid> read 1
+ERROR: cannot read block 1 (invalid block, failed disk, or data lost)
+raid> rebuild 1
+ERROR: RAID 0 cannot rebuild, it has no redundancy
+raid> status
+RAID 0 | 3 disks | 18 usable blocks
+  disk 0: OK
+  disk 1: FAILED
+  disk 2: OK
+raid> quit

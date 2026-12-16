@@ -1,0 +1,11 @@
+create 5 2 4
+create 7 2 2
+create 0 9 4
+create 1 1 4
+create 0 2 0
+create 5 3
+create 0 2 4
+status
+create 5 3 4
+status
+quit

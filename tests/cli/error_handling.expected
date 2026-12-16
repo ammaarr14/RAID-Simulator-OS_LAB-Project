@@ -1,0 +1,37 @@
+raid> status
+ERROR: no array yet, use 'create' first
+raid> read 0
+ERROR: no array yet, use 'create' first
+raid> write 0 hello
+ERROR: no array yet, use 'create' first
+raid> fail 0
+ERROR: no array yet, use 'create' first
+raid> rebuild 0
+ERROR: no array yet, use 'create' first
+raid> create 5 4 8
+Created RAID 5: 4 disks x 8 blocks, 24 usable blocks
+raid> read 99
+ERROR: cannot read block 99 (invalid block, failed disk, or data lost)
+raid> read -1
+ERROR: cannot read block -1 (invalid block, failed disk, or data lost)
+raid> read abc
+ERROR: usage: read <block>
+raid> write abc
+ERROR: usage: write <block> <text>
+raid> write 0
+ERROR: usage: write <block> <text>
+raid> write 99 hello
+ERROR: cannot write block 99 (valid blocks are 0-23, or too many disks have failed)
+raid> fail 9
+ERROR: disk must be between 0 and 3
+raid> fail abc
+ERROR: usage: fail <disk>
+raid> rebuild 2
+ERROR: disk 2 has not failed, nothing to rebuild
+raid> rebuild 9
+ERROR: disk must be between 0 and 3
+raid> foo
+ERROR: unknown command 'foo', type 'help'
+raid> create
+ERROR: usage: create <0|1|5> <disks> <blocks>
+raid> quit

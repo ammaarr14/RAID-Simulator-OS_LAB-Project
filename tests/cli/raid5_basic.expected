@@ -1,0 +1,42 @@
+raid> create 5 3 6
+Created RAID 5: 3 disks x 6 blocks, 12 usable blocks
+raid> status
+RAID 5 | 3 disks | 12 usable blocks
+  disk 0: OK
+  disk 1: OK
+  disk 2: OK
+raid> write 0 b0
+Wrote 2 bytes to block 0
+raid> write 1 b1
+Wrote 2 bytes to block 1
+raid> write 2 b2
+Wrote 2 bytes to block 2
+raid> write 3 b3
+Wrote 2 bytes to block 3
+raid> write 4 b4
+Wrote 2 bytes to block 4
+raid> write 5 b5
+Wrote 2 bytes to block 5
+raid> write 11 last
+Wrote 4 bytes to block 11
+raid> read 0
+Block 0: "b0"
+raid> read 1
+Block 1: "b1"
+raid> read 2
+Block 2: "b2"
+raid> read 3
+Block 3: "b3"
+raid> read 4
+Block 4: "b4"
+raid> read 5
+Block 5: "b5"
+raid> read 11
+Block 11: "last"
+raid> read 6
+Block 6: (empty)
+raid> write 2 b2-new
+Wrote 6 bytes to block 2
+raid> read 2
+Block 2: "b2-new"
+raid> quit

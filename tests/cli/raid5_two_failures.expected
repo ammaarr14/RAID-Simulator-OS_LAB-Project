@@ -1,0 +1,29 @@
+raid> create 5 4 8
+Created RAID 5: 4 disks x 8 blocks, 24 usable blocks
+raid> write 0 hello
+Wrote 5 bytes to block 0
+raid> write 1 world
+Wrote 5 bytes to block 1
+raid> write 2 third
+Wrote 5 bytes to block 2
+raid> fail 0
+Disk 0 failed
+raid> read 0
+Block 0: "hello"
+raid> fail 1
+Disk 1 failed
+raid> read 0
+ERROR: cannot read block 0 (invalid block, failed disk, or data lost)
+raid> read 2
+Block 2: "third"
+raid> write 0 x
+ERROR: cannot write block 0 (valid blocks are 0-23, or too many disks have failed)
+raid> rebuild 0
+ERROR: rebuild failed, too many failed disks so the data cannot be recovered
+raid> status
+RAID 5 | 4 disks | 24 usable blocks
+  disk 0: FAILED
+  disk 1: FAILED
+  disk 2: OK
+  disk 3: OK
+raid> quit

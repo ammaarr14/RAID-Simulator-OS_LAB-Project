@@ -1,0 +1,19 @@
+status
+read 0
+write 0 hello
+fail 0
+rebuild 0
+create 5 4 8
+read 99
+read -1
+read abc
+write abc
+write 0
+write 99 hello
+fail 9
+fail abc
+rebuild 2
+rebuild 9
+foo
+create
+quit

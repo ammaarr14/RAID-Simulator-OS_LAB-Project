@@ -1,0 +1,37 @@
+raid> create 5 4 8
+Created RAID 5: 4 disks x 8 blocks, 24 usable blocks
+raid> write 0 hello
+Wrote 5 bytes to block 0
+raid> write 5 world
+Wrote 5 bytes to block 5
+raid> read 0
+Block 0: "hello"
+raid> read 5
+Block 5: "world"
+raid> fail 0
+Disk 0 failed
+raid> status
+RAID 5 | 4 disks | 24 usable blocks
+  disk 0: FAILED
+  disk 1: OK
+  disk 2: OK
+  disk 3: OK
+raid> read 0
+Block 0: "hello"
+raid> write 0 updated
+Wrote 7 bytes to block 0
+raid> read 0
+Block 0: "updated"
+raid> rebuild 0
+Disk 0 rebuilt and back online
+raid> status
+RAID 5 | 4 disks | 24 usable blocks
+  disk 0: OK
+  disk 1: OK
+  disk 2: OK
+  disk 3: OK
+raid> read 0
+Block 0: "updated"
+raid> read 5
+Block 5: "world"
+raid> quit

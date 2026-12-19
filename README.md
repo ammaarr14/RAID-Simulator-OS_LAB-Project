@@ -1,8 +1,8 @@
 # RAID Simulator
 
-An Operating Systems semester project (Group [6]). A C simulator of **RAID 0, RAID 1 and RAID 5** that shows how data is spread across several disks, what happens when a disk fails, and how a failed disk is rebuilt (by copying a mirror for RAID 1, or by XOR parity for RAID 5).
+An Operating Systems semester project (Group 6). A C simulator of **RAID 0, RAID 1 and RAID 5** that shows how data is spread across several disks, what happens when a disk fails, and how a failed disk is rebuilt (by copying a mirror for RAID 1, or by XOR parity for RAID 5).
 
-**Course:** Operating Systems | **Instructor:** [Sabira Feroz]
+**Course:** Operating Systems | **Instructor:** Sabira Feroz
 
 ## Members
 

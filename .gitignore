@@ -5,3 +5,4 @@ raid0_test
 raid1_test
 raid5_test
 raid_sim
+opcount

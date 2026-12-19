@@ -21,3 +21,6 @@ test: $(TESTS)
 
 clean:
 	rm -rf build raid_sim $(TESTS) *.img
+
+cli-test: raid_sim
+	bash tests/run_cli_tests.sh
